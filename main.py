@@ -124,6 +124,10 @@ def self_check() -> None:
     first = pick_best(DRAFTS)
     second = pick_best(DRAFTS)
     assert first == second, "selection must be deterministic"
+    # The winner must win outright, not on a tie-break: a rubric that
+    # cannot separate the drafts is not evidence the line is best.
+    scores = sorted((_grade(d) for d in DRAFTS), reverse=True)
+    assert scores[0] > scores[1], f"winner not unique: {scores}"
     assert first.text == read_entry_file(), "rubric must pick entry.txt"
     # Distinctness guard: the winner must not be another 40-tabs /
     # decorative-snooze / 2:47 a.m. / new-icon line — those angles
